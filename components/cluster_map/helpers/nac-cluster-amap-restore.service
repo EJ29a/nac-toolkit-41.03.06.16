@@ -1,0 +1,13 @@
+[Unit]
+Description=NAC CN Wave 4 06 CarPlay Cluster Amap Restore
+ConditionPathExists=!/run/prohibit_service_start
+After=dlt.service nac-cluster-map.service
+
+[Service]
+ExecStart=/bin/sh -c 'until test -x /opt/nac-cluster-map/amap-restore.sh; do usleep 100000; done; exec /bin/sh /opt/nac-cluster-map/amap-restore.sh /opt/nac-cluster-map'
+Restart=always
+RestartSec=3
+StandardOutput=null
+
+[Install]
+WantedBy=multi-user.target

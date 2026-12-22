@@ -1,0 +1,20 @@
+# NAC CN Wave 4 04 Baidu CarLife configuration.
+# Supported values for CARLIFE_MODE:
+#   fullscreen    : 1920x720 full-width CarLife (DEFAULT). Canvas at 0,0..1920x720, hides NAC sidebars while
+#                   INTERNET_4033 is foreground. Fills the whole screen, BUT CarLife pushes a fixed 16:9
+#                   (1280x720) video stream, so on the 1920x720 screen the map/icons are stretched ~1.5x.
+#   fullscreen-v4 : EXPERIMENTAL. Same fullscreen display patch as above, plus a RAM-only override of
+#                   /opt/conti/etc/carlife/configuration/CarLifeStackConfig.ini:
+#                   [authentication] MAJOR_VERSION=4 / MINOR_VERSION=0.
+#                   Purpose: make the CarLife phone App treat this head unit as a "new HU" (protocol major 4),
+#                   which should make it encode 1920x720 (wide) when the HU requests width/height >= 2.3.
+#                   Stock ini file on flash is NOT modified (bind mount in /run/nac-carlife only).
+#                   If the phone rejects/ignores major 4, switch back to fullscreen or hd.
+#   hd            : 1280x720 original-aspect centered CarLife (keeps NAC stock left/right sidebars at x=0..320 and
+#                   x=1600..1920). Map keeps true 16:9 proportions (NO horizontal stretch) but is not full-width.
+#
+# Runtime override order:
+#   1) /tmp/nac-carlife-mode          (used automatically during --test)
+#   2) /opt/nac-carlife-fullscreen/mode (persistent user/installer override without breaking SHA-256 check)
+#   3) this config file (default: fullscreen)
+CARLIFE_MODE=fullscreen

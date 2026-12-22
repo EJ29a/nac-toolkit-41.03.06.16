@@ -1,0 +1,23 @@
+# NAC CN Wave 4 Wireless CarPlay settings (/opt/nac-wireless-carplay/config)
+# Restart nac-wireless-cp.service (or reboot) after editing.
+# Optional local overrides: /opt/nac-wireless-carplay/config.local
+CP_MDNSD_RESTART=1
+CP_RESTART_MAX=2
+CP_RESTART_GAP=30
+CP_STEP=5
+CP_RECONNECT=1
+CP_RECONNECT_WAIT=10
+CP_RECONNECT_MAX=3
+CP_BT_GRACE=10
+CP_FIRST_WAIT=60
+BT_OFF=1
+BT_ON_DELAY=3
+
+# v2 CarPlay audio negotiation (written as aac= into /tmp/nacu02-dipo.conf;
+# restart oip-pi-dipo.service or reboot to apply)
+#   0 = off (stock PCM, same behaviour as v1)
+#   1 = AAC-LC for music and navigation
+#   2 = AAC-LC for music, AAC-ELD for the rest (navigation/alerts/calls/Siri;
+#       the reference v2 default)
+# Empty / missing line = library default (2).
+CARPLAY_AAC=2

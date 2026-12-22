@@ -1,0 +1,86 @@
+[
+  {
+    "path": "usr/bin/conn_DigitalIPodOut",
+    "permissions": "preserve",
+    "guard": true,
+    "before": "6d7736a79b0b355d3c91949ead943c0163fcd80aa0b36a6d42d81d1e1931a652",
+    "after": "6d7736a79b0b355d3c91949ead943c0163fcd80aa0b36a6d42d81d1e1931a652"
+  },
+  {
+    "path": "usr/lib/cinemo/libNmeCarPlay.so",
+    "permissions": "preserve",
+    "guard": true,
+    "before": "8332042206281c8c9e0336a93ceed2bdcf5485335e82e939514289393d94ac68",
+    "after": "8332042206281c8c9e0336a93ceed2bdcf5485335e82e939514289393d94ac68"
+  },
+  {
+    "path": "opt/nac-cluster-map/libnacu06cpalt.so",
+    "permissions": "755",
+    "before": "absent",
+    "after": "af138029aacaf53f1b01d68e6b325007b330c9c566731426d630ec90d636eb1d",
+    "helper": "libnacu06cpalt.so"
+  },
+  {
+    "path": "opt/nac-cluster-map/nacu06-cpdec",
+    "permissions": "755",
+    "before": "absent",
+    "after": "4e9ac5232a1c140868f88766b02447c6f3546a3c31fe4d4422c37c86cd7a2199",
+    "helper": "nacu06-cpdec"
+  },
+  {
+    "path": "opt/nac-cluster-map/nacu06-clustermap",
+    "permissions": "755",
+    "before": "absent",
+    "after": "7404d07d50155e0ba0b49ebb7a9faf80e7ccc9a20a1105d87ea84fd6d8140e25",
+    "helper": "nacu06-clustermap"
+  },
+  {
+    "path": "opt/nac-cluster-map/cluster-run.sh",
+    "permissions": "755",
+    "before": "absent",
+    "after": "2ca7501ee309987b3ee3658f1b1443e5d31882e3c8aa644c928bc32e96acff16",
+    "helper": "cluster-run.sh"
+  },
+  {
+    "path": "opt/nac-cluster-map/config",
+    "permissions": "644",
+    "before": "absent",
+    "after": "0d59c2063972a314d4c190295631eaaef81b59e644ee5b8eca2aeace125b11ac",
+    "helper": "config"
+  },
+  {
+    "path": "etc/systemd/system/nac-cluster-cpdec.service",
+    "permissions": "644",
+    "before": "absent",
+    "after": "6107f671a9b243a74cd59e6c259011837ffd2e1d36ccd6671dc721944cf9aa85",
+    "helper": "nac-cluster-cpdec.service"
+  },
+  {
+    "path": "etc/systemd/system/nac-cluster-map.service",
+    "permissions": "644",
+    "before": "absent",
+    "after": "b0ddb449013b84faed4bc1fc560c757f2c63c662b213a261e211b1fd36d535cd",
+    "helper": "nac-cluster-map.service"
+  },
+  {
+    "path": "etc/systemd/system/oip-pi-dipo.service.d/40-nac-cluster-map-dipo.conf",
+    "permissions": "644",
+    "before": "absent",
+    "after": "e5da4440adaed2329a25a23217519c84124587043d7e62cb12888d053e62c6ec",
+    "helper": "40-nac-cluster-map-dipo.conf"
+  },
+  {
+    "path": "opt/nac-cluster-map/amap-restore.sh",
+    "permissions": "755",
+    "before": "absent",
+    "after": "46a4d6151e28b63f47ee02f2e7d50c56eceb30cbabceb51fe5e8f33b2b92b6f8",
+    "helper": "amap-restore.sh"
+  },
+  {
+    "path": "etc/systemd/system/nac-cluster-amap-restore.service",
+    "permissions": "644",
+    "before": "absent",
+    "after": "365c43118c3a5c2a1b6ea0aa920fb72bdf96f06d335bf88b1450d8b482bce20c",
+    "helper": "nac-cluster-amap-restore.service"
+  }
+]

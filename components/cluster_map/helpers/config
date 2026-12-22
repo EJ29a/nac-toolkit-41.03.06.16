@@ -1,0 +1,47 @@
+# NAC CN Wave 4 - 06 CarPlay Instrument Cluster Map settings
+#
+# 仪表型号预设由 /opt/nac-cluster-map/mode 决定（部署脚本按 --mode 写入）：
+#   cirocco = 标致 CIROCCO 仪表（354 行）
+#   visteon = 雪铁龙 Visteon 仪表（480 行全高）
+# 临时调参可写入 /opt/nac-cluster-map/config.local（该文件不参与配方哈希校验）。
+CLUSTER=cirocco
+# 1:1 pixel mapping on the 800x354 full view (was 0,80,800,396 which had to be
+# squeezed vertically 396->354, making the map soft and slightly distorted).
+SRC_FULL=0,62,800,354
+SRC_WINDOW=120,62,560,342
+FULL_HEIGHT=354
+EXTRA="--popup --src-popup 184,62,432,354"
+CARPLAY_CLUSTER_FPS=15
+CARPLAY_MAIN_FPS=25
+# What the iPhone is told about the cluster screen. Both are adjustable:
+#   w, h     RENDER RESOLUTION IN PIXELS of the second (cluster) CarPlay screen.
+#            Default 800x480. Raising this asks the iPhone to draw the map/UI
+#            at a higher resolution; nacu06-cpdec grows its frame buffers for
+#            the new size and nacu06-clustermap scales it into the 800x354 view
+#            (IPU downscale = supersampling, much sharper, no pixelation).
+#   pw, ph   PHYSICAL SIZE IN MILLIMETRES. With a fixed pixel canvas this sets
+#            PPI: SMALLER mm -> higher PPI -> bigger UI -> sharper but less
+#            content; LARGER mm -> lower PPI -> smaller UI, more content,
+#            pixelated look. Physically 800x480 on a ~12.3" cluster ~= 267x160mm.
+# Presets for pw/ph (with the default 800x480 canvas):
+#   310x186 = sharp/clear (default); 330x198 = balanced; 372x223 = most content
+CARPLAY_PW=310
+CARPLAY_PH=186
+CARPLAY_NOVIEWS=0
+# Optional CarPlay cluster picture words, parsed by the cpalt hook. Supported:
+#   sx sy sw sh  seen part of the picture (iPhone keeps what matters inside)
+#   w h          pixel resolution of the picture (see above)
+#   pw ph        physical size in mm
+# Non-empty CARPLAY_PICTURE overrides SRC_FULL and the PW/PH/NOVIEWS lines
+# above, so repeat them here when used. Examples:
+#   for ETA / card position:  CARPLAY_PICTURE="sx=160 sy=0 sw=520 sh=480 pw=310 ph=186"
+#   ULTRA HD (supersampling): CARPLAY_PICTURE="w=1600 h=960 pw=310 ph=186"
+#     -> iPhone renders 1600x960, decoder/display downscale to 800x354.
+#     Try "w=1280 h=768" first; higher values cost more CPU on the NAC.
+CARPLAY_PICTURE=""
+# CarPlay cluster initialURL: shows the turn-guidance card on the cluster and
+# enables map dragging (used by the CN adaptation, "maps:/car/instrumentcluster").
+# Leave empty to keep the stock behaviour; set it to test the new layout.
+CARPLAY_URL=""
+# Seconds to wait after the window manager starts before drawing on fb2
+START_PAUSE=10
